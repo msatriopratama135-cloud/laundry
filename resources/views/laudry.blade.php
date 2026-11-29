@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laundry Bersih - Bersih, Wangi, Rapi</title>
+<title>Laundry Almi - Bersih, Wangi, Rapi</title>
 
 <style>
 * {
@@ -252,6 +252,30 @@ section {
     font-size: 15px;
 }
 
+.form-pesan .antar-jemput {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+    color: #334155;
+}
+
+.form-pesan .antar-jemput[hidden] {
+    display: none;
+}
+
+.form-pesan .antar-jemput input[type="checkbox"] {
+    width: auto;
+    margin: 4px 0 0;
+    padding: 0;
+}
+
+.form-pesan .antar-jemput label {
+    margin: 0;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
 .form-pesan button {
     width: 100%;
     padding: 15px;
@@ -370,7 +394,7 @@ footer p {
 
 <div class="hero" id="home">
     <div>
-        <h1>Laundry Bersih, Wangi dan Rapi!</h1>
+        <h1>Laundry Almi, Bersih, Wangi dan Rapi!</h1>
         <p>
             Solusi terbaik untuk pakaian bersih dan harum.
             Kami siap membantu kebutuhan laundry Anda
@@ -381,9 +405,9 @@ footer p {
 </div>
 
 <section id="tentang">
-    <h2 class="judul">Tentang Laundry Bersih</h2>
+    <h2 class="judul">Tentang Laundry Almi</h2>
     <p class="subjudul">
-        Laundry Bersih hadir untuk membantu Anda mengurus pakaian
+        Laundry Almi hadir untuk membantu Anda mengurus pakaian
         agar lebih mudah, praktis, bersih dan wangi.
     </p>
 
@@ -410,7 +434,7 @@ footer p {
 
 <section id="layanan" class="bg-biru">
     <h2 class="judul">Layanan Kami</h2>
-    <p class="subjudul">Pilih layanan sesuai kebutuhan Anda.</p>
+    <p class="subjudul">Pilih layanan sesuai kebutuhan Anda. Antar-jemput khusus tersedia untuk cuci karpet.</p>
 
     <div class="cards">
         <div class="card">
@@ -446,7 +470,7 @@ footer p {
         <div class="card">
             <div class="foto foto-karpet" role="img" aria-label="Membersihkan karpet dengan mesin"></div>
             <h3>Cuci Karpet</h3>
-            <p>Membersihkan karpet berbagai ukuran.</p>
+            <p>Membersihkan karpet berbagai ukuran, tersedia layanan antar-jemput.</p>
         </div>
     </div>
 </section>
@@ -454,7 +478,7 @@ footer p {
 <section id="harga">
     <h2 class="judul">Daftar Harga</h2>
     <p class="subjudul">
-        Harga laundry yang ramah di kantong.
+        Harga laundry yang ramah di kantong. Antar-jemput khusus tersedia untuk cuci karpet.
     </p>
 
     <div class="cards">
@@ -496,7 +520,7 @@ footer p {
         <div class="card">
             <div class="foto foto-karpet" role="img" aria-label="Membersihkan karpet dengan mesin"></div>
             <h3>Cuci Karpet</h3>
-            <p>Harga sesuai ukuran</p>
+            <p>Harga sesuai ukuran, tersedia layanan antar-jemput.</p>
             <div class="harga">Rp20.000 - Rp75.000</div>
         </div>
     </div>
@@ -558,6 +582,11 @@ footer p {
             <label>Jumlah / berat</label>
             <input type="text" id="jumlah" value="3 kg" required>
 
+            <div class="antar-jemput" id="antarJemputOption" hidden>
+                <input type="checkbox" id="antarJemput">
+                <label for="antarJemput">Saya memerlukan layanan antar-jemput cuci karpet.</label>
+            </div>
+
             <label>Catatan tambahan</label>
             <textarea id="catatan" rows="3" placeholder="Catatan pesanan (opsional)"></textarea>
 
@@ -584,38 +613,61 @@ footer p {
             <h3>Berapa harga cuci karpet?</h3>
             <p>Harga mulai Rp20.000 hingga Rp75.000 sesuai ukuran.</p>
         </div>
+        <div class="faq-item">
+            <h3>Apakah tersedia antar-jemput untuk cuci karpet?</h3>
+            <p>Ya, layanan antar-jemput tersedia khusus untuk cuci karpet.</p>
+        </div>
     </div>
 </section>
 
 <section class="pesan" id="kontak">
     <h2 class="judul">Butuh Laundry Hari Ini?</h2>
-    <p>Hubungi Laundry Bersih untuk informasi dan pemesanan.</p>
+    <p>Hubungi Laundry Almi untuk informasi dan pemesanan.</p>
     <a href="#pesan" class="btn">Pesan Sekarang</a>
 </section>
 
 <footer>
-    <h2>🧺 Laundry Bersih</h2>
+    <h2>🧺 Laundry Almi</h2>
     <p>Bersih • Wangi • Rapi</p>
     <p>Terima kasih telah mempercayakan laundry Anda kepada kami.</p>
-    <p>© 2026 Laundry Bersih. Semua Hak Dilindungi.</p>
+    <p>© 2026 Laundry Almi. Semua Hak Dilindungi.</p>
 </footer>
 
 <a class="wa" href="#pesan">💬 Pesan Laundry</a>
 
 <script>
+const layananPilihan = document.getElementById("layananPilihan");
+const antarJemputOption = document.getElementById("antarJemputOption");
+const antarJemputCheckbox = document.getElementById("antarJemput");
+
+function updateAntarJemputAvailability() {
+    const isCuciKarpet = layananPilihan.value.startsWith("Cuci Karpet");
+
+    antarJemputOption.hidden = !isCuciKarpet;
+
+    if (!isCuciKarpet) {
+        antarJemputCheckbox.checked = false;
+    }
+}
+
+layananPilihan.addEventListener("change", updateAntarJemputAvailability);
+updateAntarJemputAvailability();
+
 document.getElementById("orderForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
     const nama = document.getElementById("nama").value;
-    const layanan = document.getElementById("layananPilihan").value;
+    const layanan = layananPilihan.value;
     const jumlah = document.getElementById("jumlah").value;
+    const antarJemput = antarJemputCheckbox.checked && layanan.startsWith("Cuci Karpet") ? "Ya" : "Tidak";
     const catatan = document.getElementById("catatan").value;
 
     const pesan =
-        "Halo Laundry Bersih, saya ingin memesan laundry.%0A%0A" +
+        "Halo Laundry Almi, saya ingin memesan laundry.%0A%0A" +
         "Nama: " + encodeURIComponent(nama) + "%0A" +
         "Layanan: " + encodeURIComponent(layanan) + "%0A" +
         "Jumlah: " + encodeURIComponent(jumlah) + "%0A" +
+        "Antar-jemput: " + encodeURIComponent(antarJemput) + "%0A" +
         "Catatan: " + encodeURIComponent(catatan);
 
     const nomorAdmin = "628216196188";
