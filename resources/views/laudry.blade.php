@@ -3,169 +3,377 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Laundry Almi membantu pakaian Anda tetap bersih, wangi, dan rapi dengan harga ramah di kantong.">
 <title>Laundry Almi - Bersih, Wangi, Rapi</title>
 
 <style>
+:root {
+    color-scheme: light;
+    --blue: #1769e0;
+    --blue-dark: #1248a3;
+    --navy: #102a56;
+    --ink: #172b4d;
+    --muted: #64748b;
+    --surface: #ffffff;
+    --canvas: #f5f8ff;
+    --line: #e5ecf6;
+    --mint: #c9f4e3;
+    --shadow: 0 18px 48px rgba(20, 54, 105, .09);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f5f9ff;
-    color: #24344d;
+    font-family: "Instrument Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
 header {
-    background: white;
-    height: 98px;
-    padding: 0 7%;
+    min-height: 82px;
+    padding: 12px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     position: sticky;
     top: 0;
-    z-index: 99;
-    box-shadow: 0 3px 15px #0001;
+    z-index: 100;
+    background: rgba(255, 255, 255, .92);
+    border-bottom: 1px solid rgba(229, 236, 246, .8);
+    box-shadow: 0 8px 26px rgba(16, 42, 86, .06);
+    backdrop-filter: blur(16px);
 }
 
 .logo {
-    color: #0879d9;
-    font-size: 24px;
-    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.5px;
 }
 
 .logo-mark {
-    display: inline-block;
-    margin-right: 7px;
-    filter: hue-rotate(145deg) saturate(1.8);
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #e8f2ff, #d6f5eb);
+    font-size: 23px;
 }
 
 nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
+    align-items: center;
+    gap: clamp(12px, 2vw, 27px);
 }
 
 nav a {
-    color: #334155;
+    position: relative;
+    color: #42526d;
     text-decoration: none;
-    font-size: 16px;
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 650;
+    transition: color .2s ease;
 }
 
-nav a:hover {
-    color: #0879d9;
+nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--blue);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .22s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--blue);
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+    transform: scaleX(1);
 }
 
 .hero {
-    background: linear-gradient(90deg,rgba(5,45,90,.88),rgba(5,60,115,.55) 55%,rgba(5,60,115,.15)),
-                var(--foto-atas) center / cover no-repeat;
-    min-height: calc(100vh - 98px);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: min(760px, calc(100svh - 82px));
+    background:
+        linear-gradient(100deg, rgba(10, 34, 76, .9) 0%, rgba(12, 54, 112, .75) 47%, rgba(8, 52, 104, .24) 100%),
+        var(--foto-atas) center / cover no-repeat;
     color: white;
-    padding: 100px 8%;
+    padding: clamp(76px, 10vw, 142px) 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 30px;
+    gap: 40px;
+}
+
+.hero::before,
+.hero::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.hero::before {
+    top: -190px;
+    right: 8%;
+    width: 470px;
+    height: 470px;
+    box-shadow: 0 0 0 40px rgba(255, 255, 255, .035), 0 0 0 80px rgba(255, 255, 255, .025);
+}
+
+.hero::after {
+    right: 30%;
+    bottom: -300px;
+    width: 520px;
+    height: 520px;
+    background: rgba(103, 226, 190, .12);
+    filter: blur(5px);
 }
 
 .hero > div {
-    max-width: 650px;
+    max-width: 690px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    color: #c9f4e3;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    content: "";
 }
 
 .hero h1 {
-    font-size: 48px;
-    line-height: 1.12;
-    margin-bottom: 20px;
+    max-width: 700px;
+    margin-bottom: 22px;
+    font-size: clamp(42px, 6vw, 74px);
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    line-height: 1.05;
+}
+
+.hero h1 span {
+    color: #b7f2dc;
 }
 
 .hero p {
+    max-width: 550px;
+    color: rgba(255, 255, 255, .83);
+    font-size: clamp(16px, 2vw, 18px);
     line-height: 1.8;
-    font-size: 18px;
-    max-width: 700px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.hero-link {
+    margin-top: 24px;
+    color: rgba(255, 255, 255, .88);
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.hero-link:hover {
+    color: white;
+}
+
+.hero-note {
+    align-self: flex-end;
+    min-width: 230px;
+    margin: 0 1% 14px 0;
+    padding: 19px 22px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .14);
+    box-shadow: 0 18px 50px rgba(6, 23, 55, .18);
+    backdrop-filter: blur(14px);
+    animation: note-float 5s ease-in-out infinite;
+}
+
+.hero-note strong {
+    display: block;
+    margin-bottom: 2px;
+    color: white;
+    font-size: 17px;
+}
+
+.hero-note span {
+    color: rgba(255, 255, 255, .8);
+    font-size: 13px;
 }
 
 .btn {
-    display: inline-block;
-    min-width: 225px;
-    padding: 14px 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 13px 23px;
     margin-top: 25px;
-    border-radius: 30px;
-    background: #ffbd39;
-    color: #17324d;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: #b7f2dc;
+    color: #123d3a;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .13);
+    transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
 }
 
-.btn:hover {
+.btn:hover,
+.btn:focus-visible {
     background: white;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .18);
+    transform: translateY(-3px);
 }
 
 section {
-    padding: 75px 8%;
+    padding: clamp(72px, 8vw, 108px) 8%;
     text-align: center;
 }
 
 .judul {
-    color: #0879d9;
-    font-size: 32px;
-    margin-bottom: 15px;
+    position: relative;
+    display: table;
+    margin: 0 auto 17px;
+    color: var(--navy);
+    font-size: clamp(29px, 3.5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+}
+
+.judul::after {
+    display: block;
+    width: 42px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--blue), #5ed8b2);
+    content: "";
 }
 
 .subjudul {
-    color: #64748b;
-    margin-bottom: 35px;
-    line-height: 1.7;
+    max-width: 660px;
+    margin: 0 auto 42px;
+    color: var(--muted);
+    line-height: 1.8;
 }
 
 .cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
     gap: 22px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.scroll-hint {
+    display: none;
 }
 
 .card {
-    background: white;
-    width: 250px;
-    padding: 28px 20px;
-    border-radius: 17px;
-    box-shadow: 0 5px 20px #0001;
-    transition: .3s;
+    overflow: hidden;
+    min-width: 0;
+    padding: 16px 16px 24px;
+    border: 1px solid rgba(220, 230, 244, .8);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 8px 26px rgba(20, 54, 105, .055);
+    text-align: left;
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
 }
 
 .card:hover {
+    border-color: rgba(23, 105, 224, .2);
+    box-shadow: var(--shadow);
     transform: translateY(-7px);
 }
 
 .icon {
-    font-size: 42px;
-    margin-bottom: 15px;
+    display: grid;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 16px;
+    place-items: center;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #e9f2ff, #e2fbf1);
+    font-size: 32px;
+    text-align: center;
 }
 
 .card h3 {
-    color: #0879d9;
-    margin-bottom: 12px;
+    margin: 0 4px 8px;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -.2px;
 }
 
 .card p {
-    color: #64748b;
+    margin: 0 4px;
+    color: var(--muted);
+    font-size: 14px;
     line-height: 1.7;
 }
 
 .foto {
-    height: 150px;
-    margin-bottom: 18px;
-    border-radius: 12px;
-}
-
-.foto {
+    position: relative;
+    overflow: hidden;
+    height: 172px;
+    margin-bottom: 19px;
+    border-radius: 16px;
     background-position: center;
     background-size: cover;
+    transition: transform .4s ease;
+}
+
+.card:hover .foto {
+    transform: scale(1.025);
 }
 
 .foto-cuci { background-image: var(--foto-cuci); }
@@ -191,30 +399,61 @@ section {
 }
 
 .harga {
-    color: #0879d9;
+    margin: 15px 4px 0;
+    color: var(--blue);
     font-size: 21px;
-    font-weight: bold;
-    margin-top: 18px;
+    font-weight: 800;
+    letter-spacing: -.4px;
 }
 
 .bg-biru {
-    background: #eaf5ff;
+    background:
+        radial-gradient(ellipse at 10% 5%, rgba(91, 190, 255, .09), transparent 34%),
+        #edf5ff;
 }
 
 .keunggulan {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    max-width: 1050px;
+    margin: 0 auto;
 }
 
-.keunggulan div {
-    padding: 25px;
+.keunggulan > div {
+    padding: 30px 24px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
     background: white;
-    border-radius: 15px;
+    box-shadow: 0 8px 28px rgba(20, 54, 105, .045);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.keunggulan > div:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-5px);
+}
+
+.keunggulan h2 {
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.keunggulan h3 {
+    margin-bottom: 7px;
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.keunggulan p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
 .pesan {
-    background: linear-gradient(120deg,#0879d9,#43b5ee);
+    background:
+        radial-gradient(circle at 85% 15%, rgba(183, 242, 220, .2), transparent 25%),
+        linear-gradient(125deg, #1248a3, #1769e0 58%, #319ed4);
     color: white;
 }
 
@@ -222,42 +461,70 @@ section {
     color: white;
 }
 
+.pesan .judul::after {
+    background: #b7f2dc;
+}
+
 .pesan p {
     line-height: 1.8;
 }
 
 .form-pesan {
-    max-width: 550px;
-    margin: 30px auto 0;
+    max-width: 600px;
+    margin: 34px auto 0;
     background: white;
-    padding: 25px;
-    border-radius: 15px;
+    padding: clamp(24px, 5vw, 38px);
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(9, 36, 86, .22);
     text-align: left;
 }
 
 .form-pesan label {
     display: block;
-    margin: 14px 0 7px;
-    font-weight: bold;
-    color: #334155;
+    margin: 16px 0 7px;
+    color: #34445f;
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .form-pesan input,
 .form-pesan select,
 .form-pesan textarea {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #d5e0ed;
-    border-radius: 8px;
-    font-size: 15px;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #dbe4f0;
+    border-radius: 11px;
+    outline: none;
+    background: #fbfcff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.form-pesan textarea {
+    resize: vertical;
+}
+
+.form-pesan input:focus,
+.form-pesan select:focus,
+.form-pesan textarea:focus {
+    border-color: var(--blue);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(23, 105, 224, .1);
 }
 
 .form-pesan .antar-jemput {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    margin-top: 16px;
-    color: #334155;
+    gap: 11px;
+    margin-top: 17px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #f0f8ff;
+    color: #34445f;
 }
 
 .form-pesan .antar-jemput[hidden] {
@@ -272,106 +539,299 @@ section {
 
 .form-pesan .antar-jemput label {
     margin: 0;
-    font-weight: normal;
+    font-weight: 500;
     line-height: 1.5;
 }
 
 .form-pesan button {
     width: 100%;
-    padding: 15px;
-    background: #20bf64;
+    min-height: 52px;
+    padding: 14px 18px;
+    background: #19a966;
     color: white;
     border: none;
-    border-radius: 8px;
-    margin-top: 20px;
-    font-size: 16px;
-    font-weight: bold;
+    border-radius: 12px;
+    margin-top: 22px;
+    font: inherit;
+    font-weight: 800;
     cursor: pointer;
+    box-shadow: 0 9px 22px rgba(25, 169, 102, .2);
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.form-pesan button:hover,
+.form-pesan button:focus-visible {
+    background: #148b54;
+    box-shadow: 0 12px 26px rgba(25, 169, 102, .28);
+    transform: translateY(-2px);
 }
 
 .faq {
-    max-width: 750px;
-    margin: auto;
+    max-width: 820px;
+    margin: 30px auto 0;
     text-align: left;
 }
 
 .faq-item {
-    padding: 22px;
-    margin-bottom: 15px;
-    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
     background: white;
-    box-shadow: 0 3px 12px #0001;
+    box-shadow: 0 6px 20px rgba(20, 54, 105, .045);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.faq-item:hover {
+    box-shadow: 0 12px 30px rgba(20, 54, 105, .08);
+    transform: translateX(4px);
 }
 
 .faq-item h3 {
-    color: #0879d9;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.faq-item p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
 footer {
-    background: #17324d;
+    background: #0e2348;
     color: white;
     text-align: center;
-    padding: 40px 8%;
-    line-height: 2;
+    padding: 46px 8%;
+    line-height: 1.9;
+}
+
+footer h2 {
+    margin-bottom: 5px;
+    font-size: 24px;
+    letter-spacing: -.5px;
 }
 
 footer p {
-    color: #d5e5f5;
+    color: #bdcbe0;
+    font-size: 14px;
 }
 
 .wa {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
-    padding: 15px 20px;
-    background: #20bf64;
+    right: 24px;
+    bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 19px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    background: #18a967;
     color: white;
     border-radius: 40px;
     text-decoration: none;
-    font-weight: bold;
-    z-index: 100;
+    font-size: 14px;
+    font-weight: 800;
+    z-index: 101;
+    box-shadow: 0 12px 30px rgba(12, 76, 49, .25);
+    transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+
+.wa:hover,
+.wa:focus-visible {
+    background: #128d55;
+    box-shadow: 0 16px 34px rgba(12, 76, 49, .32);
+    transform: translateY(-4px);
+}
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2, .75, .25, 1);
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cards .card:nth-child(3n + 2),
+.keunggulan > div:nth-child(2) {
+    transition-delay: 90ms;
+}
+
+.cards .card:nth-child(3n),
+.keunggulan > div:nth-child(3) {
+    transition-delay: 170ms;
+}
+
+@keyframes note-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
 }
 
 @media(max-width:700px) {
     header {
-        flex-direction: column;
-        gap: 15px;
+        min-height: 0;
+        padding: 12px 5%;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .logo-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        font-size: 20px;
     }
 
     nav {
-        justify-content: center;
-        gap: 13px;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 10px 19px;
+        overflow-x: auto;
+        padding: 2px 0 5px;
+        scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav a {
+        flex: 0 0 auto;
+        font-size: 13px;
     }
 
     .hero {
         flex-direction: column;
-        text-align: center;
-        padding: 65px 7%;
+        align-items: flex-start;
+        padding: 74px 7% 56px;
         justify-content: center;
-        min-height: 80vh;
+        min-height: min(720px, calc(100svh - 104px));
+        background:
+            linear-gradient(105deg, rgba(10, 34, 76, .89), rgba(12, 54, 112, .62)),
+            var(--foto-atas) center / cover no-repeat;
     }
 
-    .hero {
-        background-image: linear-gradient(rgba(5,45,90,.7),rgba(5,45,90,.7)),
-                          var(--foto-atas);
+    .hero::before {
+        right: -210px;
     }
 
     .hero h1 {
-        font-size: 34px;
+        font-size: clamp(42px, 11vw, 58px);
+        letter-spacing: -1.8px;
+    }
+
+    .hero-note {
+        align-self: flex-start;
+        min-width: 0;
+        margin: 0;
+        padding: 14px 17px;
     }
 
     section {
-        padding: 55px 6%;
+        padding: 68px 6%;
     }
 
-    .card {
-        width: 100%;
-        max-width: 350px;
+    .cards {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+        gap: 16px;
+    }
+
+    #layanan .cards-scroll,
+    #harga .cards-scroll {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        margin: 0 -6%;
+        padding: 5px 6% 20px;
+        scroll-padding-inline: 6%;
+        scroll-snap-type: x mandatory;
+        scrollbar-color: #b7c8e3 transparent;
+        scrollbar-width: thin;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #layanan .cards-scroll:focus-visible,
+    #harga .cards-scroll:focus-visible {
+        outline: 3px solid rgba(23, 105, 224, .45);
+        outline-offset: 3px;
+    }
+
+    #layanan .cards-scroll > .card,
+    #harga .cards-scroll > .card {
+        flex: 0 0 min(82vw, 310px);
+        scroll-snap-align: start;
+    }
+
+    .scroll-hint {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 2px auto 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .scroll-hint::after {
+        color: var(--blue);
+        content: "↔";
+        font-size: 17px;
     }
 
     .keunggulan {
         grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .wa {
+        right: 15px;
+        bottom: 15px;
+        padding: 13px 16px;
+    }
+
+}
+
+@media(max-width:420px) {
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .hero-link {
+        margin-top: 14px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
     }
 }
 </style>
@@ -382,7 +842,7 @@ footer p {
 <header>
     <div class="logo"><span class="logo-mark">🧺</span> Laundry Almi</div>
 
-    <nav>
+    <nav aria-label="Navigasi utama">
         <a href="#home">Beranda</a>
         <a href="#tentang">Tentang</a>
         <a href="#layanan">Layanan</a>
@@ -393,14 +853,22 @@ footer p {
 </header>
 
 <div class="hero" id="home">
-    <div>
-        <h1>Laundry Almi, Bersih, Wangi dan Rapi!</h1>
+    <div class="hero-copy">
+        <span class="eyebrow">Laundry terpercaya untuk keluarga</span>
+        <h1>Laundry Almi,<br><span>bersih, wangi, rapi.</span></h1>
         <p>
             Solusi terbaik untuk pakaian bersih dan harum.
             Kami siap membantu kebutuhan laundry Anda
             dengan harga terjangkau dan pelayanan terbaik.
         </p>
-        <a href="#layanan" class="btn">Lihat Layanan Kami →</a>
+        <div class="hero-actions">
+            <a href="#pesan" class="btn">Pesan sekarang <span aria-hidden="true">→</span></a>
+            <a href="#layanan" class="hero-link">Lihat layanan kami</a>
+        </div>
+    </div>
+    <div class="hero-note">
+        <strong>✨ Bersihnya terasa</strong>
+        <span>Wanginya tahan lama, rapinya istimewa.</span>
     </div>
 </div>
 
@@ -436,7 +904,7 @@ footer p {
     <h2 class="judul">Layanan Kami</h2>
     <p class="subjudul">Pilih layanan sesuai kebutuhan Anda. Antar-jemput khusus tersedia untuk cuci karpet.</p>
 
-    <div class="cards">
+    <div class="cards cards-scroll" role="region" aria-label="Daftar layanan. Geser ke samping untuk melihat semua pilihan." tabindex="0">
         <div class="card">
             <div class="foto foto-cuci" role="img" aria-label="Mencuci pakaian dengan tangan"></div>
             <h3>Cuci Saja</h3>
@@ -473,6 +941,7 @@ footer p {
             <p>Membersihkan karpet berbagai ukuran, tersedia layanan antar-jemput.</p>
         </div>
     </div>
+    <p class="scroll-hint" aria-hidden="true">Geser untuk melihat layanan lainnya</p>
 </section>
 
 <section id="harga">
@@ -481,7 +950,7 @@ footer p {
         Harga laundry yang ramah di kantong. Antar-jemput khusus tersedia untuk cuci karpet.
     </p>
 
-    <div class="cards">
+    <div class="cards cards-scroll" role="region" aria-label="Daftar harga. Geser ke samping untuk melihat semua pilihan." tabindex="0">
         <div class="card">
             <div class="foto foto-cuci" role="img" aria-label="Mencuci pakaian dengan tangan"></div>
             <h3>Cuci Saja</h3>
@@ -524,6 +993,7 @@ footer p {
             <div class="harga">Rp20.000 - Rp75.000</div>
         </div>
     </div>
+    <p class="scroll-hint" aria-hidden="true">Geser untuk melihat semua harga</p>
 </section>
 
 <section class="bg-biru">
@@ -565,10 +1035,10 @@ footer p {
 
     <div class="form-pesan">
         <form id="orderForm">
-            <label>Nama pelanggan</label>
+            <label for="nama">Nama pelanggan</label>
             <input type="text" id="nama" value="Budi" required>
 
-            <label>Pilih layanan</label>
+            <label for="layananPilihan">Pilih layanan</label>
             <select id="layananPilihan" required>
                 <option value="">-- Pilih layanan --</option>
                 <option>Cuci Saja - Rp3.500/kg</option>
@@ -579,7 +1049,7 @@ footer p {
                 <option>Cuci Karpet - Rp20.000 sampai Rp75.000</option>
             </select>
 
-            <label>Jumlah / berat</label>
+            <label for="jumlah">Jumlah / berat</label>
             <input type="text" id="jumlah" value="3 kg" required>
 
             <div class="antar-jemput" id="antarJemputOption" hidden>
@@ -587,7 +1057,7 @@ footer p {
                 <label for="antarJemput">Saya memerlukan layanan antar-jemput cuci karpet.</label>
             </div>
 
-            <label>Catatan tambahan</label>
+            <label for="catatan">Catatan tambahan</label>
             <textarea id="catatan" rows="3" placeholder="Catatan pesanan (opsional)"></textarea>
 
             <button type="submit">Kirim Pesanan via WhatsApp</button>
@@ -673,6 +1143,122 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
     const nomorAdmin = "628216196188";
     window.open("https://wa.me/" + nomorAdmin + "?text=" + pesan, "_blank");
 });
+
+const revealElements = document.querySelectorAll(
+    ".hero-copy, .hero-note, section > .judul, section > .subjudul, .card, .keunggulan > div, .faq-item"
+);
+
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js");
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+    revealElements.forEach((element) => {
+        element.classList.add("reveal");
+        revealObserver.observe(element);
+    });
+}
+
+const PianoAudioContext = window.AudioContext || window.webkitAudioContext;
+const pianoProgression = [
+    { chord: [261.63, 329.63, 392], melody: [659.25, 587.33, 523.25, 392] },
+    { chord: [293.66, 392, 493.88], melody: [587.33, 659.25, 783.99, 659.25] },
+    { chord: [261.63, 349.23, 440], melody: [523.25, 587.33, 698.46, 587.33] },
+    { chord: [261.63, 329.63, 392], melody: [523.25, 587.33, 659.25, 523.25] }
+];
+let pianoContext = null;
+let pianoOutput = null;
+let pianoTimer = null;
+let pianoPhraseIndex = 0;
+let pianoHasStarted = false;
+
+function playPianoNote(frequency, startsAt, velocity, duration) {
+    const harmonics = [
+        { ratio: 1, level: 0.02, decay: duration },
+        { ratio: 2, level: 0.005, decay: duration * 0.62 },
+        { ratio: 3, level: 0.0012, decay: duration * 0.38 }
+    ];
+
+    harmonics.forEach((harmonic) => {
+        const oscillator = pianoContext.createOscillator();
+        const volume = pianoContext.createGain();
+        const peakVolume = harmonic.level * velocity;
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency * harmonic.ratio, startsAt);
+        volume.gain.setValueAtTime(0.0001, startsAt);
+        volume.gain.exponentialRampToValueAtTime(peakVolume, startsAt + 0.008);
+        volume.gain.exponentialRampToValueAtTime(0.0001, startsAt + harmonic.decay);
+        oscillator.connect(volume);
+        volume.connect(pianoOutput);
+        oscillator.start(startsAt);
+        oscillator.stop(startsAt + harmonic.decay + 0.04);
+    });
+}
+
+function playPianoPhrase(phrase) {
+    const startsAt = pianoContext.currentTime + 0.04;
+
+    phrase.chord.forEach((frequency, index) => {
+        playPianoNote(frequency, startsAt + index * 0.12, 0.68, 1.45);
+    });
+
+    phrase.melody.forEach((frequency, index) => {
+        playPianoNote(frequency, startsAt + 0.28 + index * 0.55, 0.4, 0.9);
+    });
+}
+
+async function startPianoMusic() {
+    if (pianoHasStarted || !PianoAudioContext) {
+        return;
+    }
+
+    if (!pianoContext) {
+        pianoContext = new PianoAudioContext();
+        pianoOutput = pianoContext.createGain();
+        pianoOutput.gain.value = 0.65;
+
+        const softFilter = pianoContext.createBiquadFilter();
+        softFilter.type = "lowpass";
+        softFilter.frequency.value = 4200;
+        softFilter.Q.value = 0.55;
+        pianoOutput.connect(softFilter);
+        softFilter.connect(pianoContext.destination);
+    }
+
+    await pianoContext.resume();
+
+    if (pianoContext.state !== "running" || pianoHasStarted) {
+        return;
+    }
+
+    pianoHasStarted = true;
+    playPianoPhrase(pianoProgression[pianoPhraseIndex]);
+    pianoTimer = window.setInterval(function() {
+        pianoPhraseIndex = (pianoPhraseIndex + 1) % pianoProgression.length;
+        playPianoPhrase(pianoProgression[pianoPhraseIndex]);
+    }, 2800);
+}
+
+function requestPianoMusic() {
+    startPianoMusic().catch(function(error) {
+        if (!pianoContext || pianoContext.state !== "suspended") {
+            console.error("Musik piano tidak dapat dimulai.", error);
+        }
+    });
+}
+
+window.addEventListener("pointerdown", requestPianoMusic, { once: true, passive: true });
+window.addEventListener("keydown", requestPianoMusic, { once: true });
+requestPianoMusic();
+
 </script>
 
 <!-- DATA FOTO: teks panjang di bawah ini adalah isi foto, jangan diubah -->
@@ -688,4 +1274,5 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
 </style>
 
 </body>
-</html>
+</ht
+ml>
